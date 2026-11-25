@@ -1,0 +1,182 @@
+== Validação == {"n_bruto": 1978, "n_colunas": 1946, "custid_duplicados": 0, "fu_survey_id_duplicados": 0, "todos_randomizados": true, "n_agencia_GMA_excluida": 369, "n_experimental": 1609, "idade_invalida_recodificada": 1}
+== Desenho ==
+ treat         A_controle  B_tratamento      P(B)
+lower_window                                    
+0                    215          1131  0.840267
+1                    122           141  0.536122
+== Adesão/atrito == {
+ "takeup_A": 0.011869436201780416,
+ "takeup_B": 0.7240566037735849,
+ "primeiro_estagio": 0.6901647098314733,
+ "primeiro_estagio_ep": 0.016503495105870264,
+ "primeiro_estagio_F": 1748.8543438288973,
+ "resp_A": 0.658753709198813,
+ "resp_B": 0.7004716981132075,
+ "atrito_dif": 0.02057091437397207,
+ "atrito_ep": 0.030198871767459702,
+ "atrito_p": 0.4957566188550524,
+ "atrito_interacoes_p": 0.9745024694503356
+}
+== Balanceamento conjunto == {'experimental': {'F': 8.632226047086949, 'p': 0.8538643808583305, 'n': 1608}, 'respondentes': {'F': 9.255136633026881, 'p': 0.8143673936133597, 'n': 1112}}
+         amostra                   var                               rotulo    media_A    media_B  dif_ajust      p  dif_padron     n
+0   experimental                female                               Mulher      0.795      0.837      0.046  0.069       0.114  1609
+1   experimental                   age                                Idade     41.507     41.770      0.170  0.774       0.018  1608
+2   experimental               married                            Casado(a)      0.709      0.763     -0.021  0.446      -0.046  1609
+3   experimental               college             Ensino superior completo      0.326      0.375      0.021  0.497       0.044  1609
+4   experimental        css_dependents                    Nº de dependentes      2.184      2.152     -0.043  0.690      -0.023  1609
+5   experimental  css_yearsinbusiness1                      Anos no negócio      5.896      6.457      0.175  0.585       0.036  1609
+6   experimental      css_noofbusiness                       Nº de negócios      1.175      1.134     -0.024  0.364      -0.053  1609
+7   experimental             sari_sari                    Negócio sari-sari      0.445      0.433     -0.007  0.821      -0.014  1609
+8   experimental          casa_propria              Casa e terreno próprios      0.611      0.722      0.023  0.430       0.047  1609
+9   experimental     log_fluxo_semanal            log fluxo líquido semanal      8.669      8.805      0.022  0.673       0.024  1609
+10  experimental       log_ativos_base               log ativos não-estoque      9.635      9.915      0.032  0.792       0.015  1609
+11  experimental      log_estoque_base                          log estoque      9.979     10.101     -0.034  0.702      -0.023  1609
+12  experimental     log_poupanca_base             log poupança fora do FMB      2.027      2.045     -0.235  0.294      -0.064  1609
+13  experimental      css_finalloanamt  Valor do empréstimo calculado (PHP)  11560.831  11777.516   -118.561  0.736      -0.021  1609
+14  experimental  css_creditscorefinal                    Escore de crédito     48.264     51.726      0.573  0.019       0.079  1609
+15  respondentes                female                               Mulher      0.815      0.861      0.040  0.180       0.104  1113
+16  respondentes                   age                                Idade     41.680     42.193      0.553  0.440       0.059  1112
+17  respondentes               married                            Casado(a)      0.761      0.779     -0.051  0.114      -0.119  1113
+18  respondentes               college             Ensino superior completo      0.311      0.363      0.027  0.463       0.058  1113
+19  respondentes        css_dependents                    Nº de dependentes      2.342      2.267     -0.036  0.783      -0.019  1113
+20  respondentes  css_yearsinbusiness1                      Anos no negócio      6.563      6.634     -0.393  0.351      -0.075  1113
+21  respondentes      css_noofbusiness                       Nº de negócios      1.203      1.136     -0.017  0.619      -0.035  1113
+22  respondentes             sari_sari                    Negócio sari-sari      0.468      0.480      0.031  0.426       0.062  1113
+23  respondentes          casa_propria              Casa e terreno próprios      0.644      0.746      0.030  0.386       0.064  1113
+24  respondentes     log_fluxo_semanal            log fluxo líquido semanal      8.670      8.747     -0.044  0.456      -0.053  1113
+25  respondentes       log_ativos_base               log ativos não-estoque      9.454      9.865      0.152  0.343       0.067  1113
+26  respondentes      log_estoque_base                          log estoque      9.910     10.017     -0.019  0.860      -0.013  1113
+27  respondentes     log_poupanca_base             log poupança fora do FMB      1.755      1.890     -0.041  0.877      -0.012  1113
+28  respondentes      css_finalloanamt  Valor do empréstimo calculado (PHP)  11040.541  11094.276   -292.279  0.451      -0.058  1113
+29  respondentes  css_creditscorefinal                    Escore de crédito     49.144     51.861      0.187  0.473       0.031  1113
+== ITT ==
+                                      rotulo     n    media_A    media_B       itt     ic_inf     ic_sup      p  p_perm   itt_cov  p_cov  p_holm  p_bh_global  d_cohen  efeito_rel_%
+0                Possui empréstimo em aberto  1106      0.577      0.669     0.086      0.010      0.161  0.025   0.020     0.085  0.026   0.076        0.212    0.173        14.833
+1                Empréstimo formal em aberto  1106      0.445      0.562     0.111      0.033      0.188  0.005   0.008     0.105  0.008   0.020        0.063    0.222        24.860
+2              Empréstimo informal em aberto  1106      0.277      0.249    -0.034     -0.104      0.035  0.334   0.312    -0.027  0.446   0.334        0.760   -0.077       -12.382
+3                Nº de empréstimos em aberto  1106      0.750      0.997     0.245      0.105      0.385  0.001   0.000     0.241  0.001   0.003        0.015    0.305        32.634
+4                  Saldo devedor total (PHP)  1106  16018.182  20446.501  4268.272  -1171.525   9708.068  0.124   0.079  4498.426  0.109   0.248        0.443    0.129        26.646
+5                             Nº de negócios  1113      1.410      1.314    -0.062     -0.173      0.048  0.269   0.261    -0.062  0.274   1.000        0.747   -0.075        -4.420
+6                 Nº de ajudantes/empregados  1022      1.322      1.080    -0.232     -0.511      0.046  0.102   0.078    -0.215  0.120   0.515        0.427   -0.126       -17.580
+7                          Negócio encerrado  1113      0.041      0.066     0.018     -0.013      0.049  0.252   0.312     0.017  0.281   1.000        0.747    0.092        44.717
+8                 Vendas brutas no mês (PHP)  1007  62077.282  58784.435 -3740.180 -17689.454  10209.093  0.599   0.584 -1865.729  0.789   1.000        0.967   -0.044        -6.025
+9                         Lucro no mês (PHP)   996  15120.567  18404.306  3165.233   -446.074   6776.539  0.086   0.121  3571.580  0.051   0.515        0.427    0.168        20.933
+10                    Valor do estoque (PHP)   964  44580.157  39626.446 -6932.391 -26596.016  12731.234  0.490   0.454 -6927.966  0.499   1.000        0.877   -0.057       -15.550
+11             Renda domiciliar no mês (PHP)  1078  64917.065  63257.198 -3494.782 -17266.602  10277.037  0.619   0.606 -2373.181  0.732   1.000        0.967   -0.041        -5.383
+12        Gasto com alimentação no mês (PHP)  1101   8142.164   8359.371    45.114   -761.600    851.828  0.913   0.896    45.351  0.915   1.000        1.000    0.009         0.554
+13         Qualidade da alimentação melhorou  1107      0.498      0.500    -0.007     -0.083      0.070  0.862   0.861    -0.011  0.787   1.000        1.000   -0.014        -1.365
+14               Nº de bens comprados no ano  1015      0.617      0.610    -0.036     -0.254      0.183  0.749   0.709    -0.050  0.656   1.000        0.986   -0.026        -5.774
+15            Comprou equipamento do negócio   813      0.018      0.014    -0.008     -0.030      0.015  0.491   0.462    -0.009  0.468   1.000        0.877   -0.059       -43.242
+16                           Possui poupança  1108      0.591      0.602     0.000     -0.076      0.076  1.000   0.999    -0.002  0.959   1.000        1.000    0.000         0.001
+17                 Seguro-saúde (PhilHealth)  1105      0.514      0.527     0.003     -0.074      0.081  0.931   0.929    -0.007  0.855   1.000        1.000    0.007         0.671
+18       Outro seguro (vida, casa, negócio…)  1103      0.457      0.389    -0.064     -0.140      0.012  0.099   0.086    -0.064  0.096   0.297        0.427   -0.128       -14.033
+19  Conseguiria empréstimo de família/amigos   991      0.878      0.880    -0.000     -0.053      0.053  0.996   0.997     0.002  0.933   1.000        1.000   -0.000        -0.016
+20               Satisfação com a vida (1-4)  1108      2.818      2.829     0.026     -0.099      0.152  0.682   0.683     0.028  0.660   1.000        0.986    0.034         0.931
+21           Índice de otimismo LOT-R (6-30)  1105     22.312     22.192     0.034     -0.391      0.460  0.875   0.883     0.064  0.767   1.000        1.000    0.011         0.154
+22       Sentiu preocupação/ansiedade no ano  1094      0.424      0.437    -0.012     -0.086      0.061  0.744   0.744    -0.012  0.755   1.000        0.986   -0.025        -2.895
+23                Estresse no trabalho (1-5)  1091      3.106      3.082    -0.060     -0.212      0.092  0.439   0.431    -0.055  0.478   1.000        0.877   -0.062        -1.931
+24           Posição social percebida (1-10)  1110      5.701      5.687    -0.100     -0.300      0.100  0.326   0.299    -0.118  0.242   1.000        0.760   -0.077        -1.755
+25           Gastos superaram a renda no ano  1105      0.356      0.387     0.029     -0.044      0.102  0.438   0.430     0.028  0.458   1.000        0.608    0.060         8.104
+26        Razão saldo devedor / renda mensal  1057      0.475      0.556     0.065     -0.098      0.228  0.433   0.381     0.058  0.487   1.000        0.608    0.067        13.712
+27                  Dívida > 3× renda mensal  1057      0.033      0.037    -0.003     -0.033      0.028  0.865   0.854    -0.003  0.832   1.000        0.865   -0.014        -7.822
+28     Usou empréstimo p/ pagar outra dívida  1113      0.023      0.015    -0.008     -0.030      0.013  0.456   0.433    -0.008  0.458   1.000        0.608   -0.055       -36.204
+== Índices ==
+                    familia     n    itt  ic_inf  ic_sup      p  p_perm  p_holm_indices
+0  Crédito e endividamento  1106  0.199   0.037   0.362  0.016   0.013           0.097
+1  Atividade empreendedora  1053 -0.030  -0.183   0.123  0.699   0.698           1.000
+2          Renda e consumo  1113 -0.045  -0.202   0.112  0.576   0.554           1.000
+3  Investimento e poupança  1113  0.003  -0.149   0.155  0.969   0.971           1.000
+4          Gestão de risco  1113 -0.059  -0.212   0.094  0.450   0.462           1.000
+5      Bem-estar subjetivo  1112  0.023  -0.130   0.176  0.770   0.771           1.000
+== TOT ==
+                        var                                    rotulo        tot         ep     ic_inf     ic_sup      p
+0               tem_divida               Possui empréstimo em aberto      0.124      0.054      0.017      0.230  0.023
+1            divida_formal               Empréstimo formal em aberto      0.160      0.056      0.051      0.269  0.004
+2          divida_informal             Empréstimo informal em aberto     -0.050      0.051     -0.149      0.050  0.328
+3          n_emprestimos_w               Nº de empréstimos em aberto      0.353      0.101      0.156      0.551  0.000
+4           divida_total_w                 Saldo devedor total (PHP)   6164.574   3941.399  -1560.426  13889.575  0.118
+5               n_negocios                            Nº de negócios     -0.090      0.080     -0.247      0.067  0.263
+6                ajudantes                Nº de ajudantes/empregados     -0.337      0.204     -0.736      0.063  0.098
+7           negocio_fechou                         Negócio encerrado      0.026      0.023     -0.018      0.070  0.246
+8                 vendas_w                Vendas brutas no mês (PHP)  -5461.937  10236.132 -25524.387  14600.513  0.594
+9                  lucro_w                        Lucro no mês (PHP)   4597.660   2647.713   -591.762   9787.083  0.082
+10               estoque_w                    Valor do estoque (PHP) -10059.551  14332.283 -38150.309  18031.207  0.483
+11             renda_dom_w             Renda domiciliar no mês (PHP)  -5005.373   9920.560 -24449.313  14438.568  0.614
+12            gasto_alim_w        Gasto com alimentação no mês (PHP)     65.114    585.643  -1082.724   1212.953  0.911
+13           alim_melhorou         Qualidade da alimentação melhorou     -0.010      0.056     -0.119      0.099  0.860
+14    n_ativos_comprados_w               Nº de bens comprados no ano     -0.052      0.160     -0.365      0.261  0.746
+15           comprou_equip            Comprou equipamento do negócio     -0.011      0.016     -0.043      0.020  0.483
+16                poupanca                           Possui poupança      0.000      0.055     -0.108      0.108  1.000
+17            seguro_saude                 Seguro-saúde (PhilHealth)      0.005      0.056     -0.105      0.115  0.930
+18            seguro_outro       Outro seguro (vida, casa, negócio…)     -0.092      0.056     -0.201      0.017  0.096
+19           ajuda_familia  Conseguiria empréstimo de família/amigos     -0.000      0.039     -0.076      0.076  0.996
+20             satisf_vida               Satisfação com a vida (1-4)      0.038      0.091     -0.141      0.216  0.678
+21                otimismo           Índice de otimismo LOT-R (6-30)      0.049      0.309     -0.556      0.654  0.873
+22             preocupacao       Sentiu preocupação/ansiedade no ano     -0.018      0.053     -0.121      0.086  0.740
+23           estresse_trab                Estresse no trabalho (1-5)     -0.086      0.110     -0.302      0.129  0.431
+24           escada_social           Posição social percebida (1-10)     -0.144      0.145     -0.428      0.139  0.319
+25      gasto_excede_renda           Gastos superaram a renda no ano      0.042      0.053     -0.062      0.146  0.433
+26          divida_renda_w        Razão saldo devedor / renda mensal      0.094      0.118     -0.137      0.325  0.426
+27  dividaw_maior_3x_renda                  Dívida > 3× renda mensal     -0.004      0.022     -0.047      0.039  0.863
+28  emprest_p_pagar_divida     Usou empréstimo p/ pagar outra dívida     -0.012      0.016     -0.042      0.019  0.450
+== Robustez ==
+                        var                                    rotulo   itt_ipw  p_ipw  taxa_resp_A  taxa_resp_B  prop_aparada    lim_inf   lim_sup
+0               tem_divida               Possui empréstimo em aberto     0.083  0.032        0.659          0.7          0.06      0.072     0.134
+1            divida_formal               Empréstimo formal em aberto     0.106  0.008        0.659          0.7          0.06      0.089     0.151
+2          divida_informal             Empréstimo informal em aberto    -0.032  0.379        0.659          0.7          0.06     -0.072    -0.010
+3          n_emprestimos_w               Nº de empréstimos em aberto     0.235  0.001        0.659          0.7          0.06      0.100     0.309
+4           divida_total_w                 Saldo devedor total (PHP)  3643.732  0.213        0.659          0.7          0.06  -2076.335  5703.161
+5               n_negocios                            Nº de negócios    -0.069  0.228        0.659          0.7          0.06     -0.135     0.045
+6                ajudantes                Nº de ajudantes/empregados    -0.279  0.070        0.659          0.7          0.06     -0.506    -0.165
+7           negocio_fechou                         Negócio encerrado     0.016  0.329        0.659          0.7          0.06     -0.033     0.022
+8                 vendas_w                Vendas brutas no mês (PHP) -4884.412  0.490        0.659          0.7          0.06 -19667.163   264.830
+9                  lucro_w                        Lucro no mês (PHP)  2591.656  0.175        0.659          0.7          0.06  -2341.793  4437.686
+10               estoque_w                    Valor do estoque (PHP) -6946.036  0.519        0.659          0.7          0.06 -26819.819 -2446.398
+11             renda_dom_w             Renda domiciliar no mês (PHP) -3820.955  0.579        0.659          0.7          0.06 -18782.472  2121.437
+12            gasto_alim_w        Gasto com alimentação no mês (PHP)    20.323  0.960        0.659          0.7          0.06   -554.375   600.685
+13           alim_melhorou         Qualidade da alimentação melhorou    -0.011  0.789        0.659          0.7          0.06     -0.029     0.033
+14    n_ativos_comprados_w               Nº de bens comprados no ano    -0.058  0.610        0.659          0.7          0.06     -0.259     0.031
+15           comprou_equip            Comprou equipamento do negócio    -0.009  0.431        0.659          0.7          0.06     -0.018    -0.003
+16                poupanca                           Possui poupança     0.004  0.923        0.659          0.7          0.06     -0.008     0.054
+17            seguro_saude                 Seguro-saúde (PhilHealth)    -0.008  0.847        0.659          0.7          0.06     -0.015     0.047
+18            seguro_outro       Outro seguro (vida, casa, negócio…)    -0.068  0.084        0.659          0.7          0.06     -0.106    -0.044
+19           ajuda_familia  Conseguiria empréstimo de família/amigos     0.006  0.837        0.659          0.7          0.06     -0.006     0.057
+20             satisf_vida               Satisfação com a vida (1-4)     0.036  0.582        0.659          0.7          0.06     -0.059     0.127
+21                otimismo           Índice de otimismo LOT-R (6-30)     0.093  0.668        0.659          0.7          0.06     -0.544     0.186
+22             preocupacao       Sentiu preocupação/ansiedade no ano    -0.021  0.585        0.659          0.7          0.06     -0.023     0.040
+23           estresse_trab                Estresse no trabalho (1-5)    -0.075  0.344        0.659          0.7          0.06     -0.136     0.112
+24           escada_social           Posição social percebida (1-10)    -0.106  0.310        0.659          0.7          0.06     -0.166     0.155
+25      gasto_excede_renda           Gastos superaram a renda no ano     0.023  0.546        0.659          0.7          0.06     -0.008     0.055
+26          divida_renda_w        Razão saldo devedor / renda mensal     0.052  0.531        0.659          0.7          0.06     -0.117     0.115
+27  dividaw_maior_3x_renda                  Dívida > 3× renda mensal    -0.006  0.715        0.659          0.7          0.06     -0.033     0.006
+28  emprest_p_pagar_divida     Usou empréstimo p/ pagar outra dívida    -0.011  0.376        0.659          0.7          0.06     -0.015    -0.004
+== Interações ==
+         segmento                      var               rotulo  interacao         ep  p_interacao   p_bh
+0         female                  lucro_w         Lucro mensal   -898.184   4008.337        0.823  0.853
+1         female              renda_dom_w     Renda domiciliar  14807.637  15456.474        0.338  0.592
+2         female           divida_total_w        Saldo devedor  -6720.636   4953.226        0.175  0.517
+3         female               n_negocios       Nº de negócios      0.260      0.171        0.128  0.512
+4         female                ajudantes      Nº de ajudantes      0.506      0.435        0.245  0.575
+5         female  idx_bem_estar_subjetivo  Índice de bem-estar     -0.172      0.204        0.400  0.639
+6         female       gasto_excede_renda       Gastos > renda     -0.060      0.090        0.502  0.639
+7     renda_alta                  lucro_w         Lucro mensal   3768.837   3439.841        0.273  0.575
+8     renda_alta              renda_dom_w     Renda domiciliar  10513.968  13983.807        0.452  0.639
+9     renda_alta           divida_total_w        Saldo devedor    486.902   5175.462        0.925  0.925
+10    renda_alta               n_negocios       Nº de negócios      0.044      0.114        0.700  0.754
+11    renda_alta                ajudantes      Nº de ajudantes     -0.383      0.288        0.185  0.517
+12    renda_alta  idx_bem_estar_subjetivo  Índice de bem-estar      0.234      0.151        0.120  0.512
+13    renda_alta       gasto_excede_renda       Gastos > renda      0.040      0.072        0.578  0.703
+14       college                  lucro_w         Lucro mensal   3552.419   3538.177        0.315  0.589
+15       college              renda_dom_w     Renda domiciliar  21137.963  12591.878        0.093  0.512
+16       college           divida_total_w        Saldo devedor  -5055.891   6284.383        0.421  0.639
+17       college               n_negocios       Nº de negócios     -0.127      0.120        0.288  0.575
+18       college                ajudantes      Nº de ajudantes     -0.131      0.300        0.662  0.742
+19       college  idx_bem_estar_subjetivo  Índice de bem-estar      0.230      0.164        0.160  0.517
+20       college       gasto_excede_renda       Gastos > renda     -0.233      0.078        0.003  0.074
+21  lower_window                  lucro_w         Lucro mensal   4296.775   3952.042        0.277  0.575
+22  lower_window              renda_dom_w     Renda domiciliar  24902.550  14073.048        0.077  0.512
+23  lower_window           divida_total_w        Saldo devedor  12140.475   4743.554        0.010  0.147
+24  lower_window               n_negocios       Nº de negócios     -0.244      0.135        0.071  0.512
+25  lower_window                ajudantes      Nº de ajudantes      0.157      0.314        0.618  0.721
+26  lower_window  idx_bem_estar_subjetivo  Índice de bem-estar     -0.130      0.182        0.476  0.639
+27  lower_window       gasto_excede_renda       Gastos > renda      0.060      0.088        0.496  0.639

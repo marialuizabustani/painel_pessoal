@@ -1,0 +1,59 @@
+var,rotulo,familia,grupo,n,ausentes,media,dp,p25,mediana,p75
+tem_divida,Possui empréstimo em aberto,Crédito e endividamento,A,220,2,0.5772727272727273,0.4951193926230643,0.0,1.0,1.0
+tem_divida,Possui empréstimo em aberto,Crédito e endividamento,B,886,5,0.6693002257336343,0.4707308491712976,0.0,1.0,1.0
+divida_formal,Empréstimo formal em aberto,Crédito e endividamento,A,220,2,0.44545454545454544,0.4981493355225194,0.0,0.0,1.0
+divida_formal,Empréstimo formal em aberto,Crédito e endividamento,B,886,5,0.5620767494356659,0.4964117331330251,0.0,1.0,1.0
+divida_informal,Empréstimo informal em aberto,Crédito e endividamento,A,220,2,0.2772727272727273,0.4486731510945088,0.0,0.0,1.0
+divida_informal,Empréstimo informal em aberto,Crédito e endividamento,B,886,5,0.24943566591422123,0.4329307793380561,0.0,0.0,0.0
+n_emprestimos_w,Nº de empréstimos em aberto,Crédito e endividamento,A,220,2,0.75,0.8031047060936523,0.0,1.0,1.0
+n_emprestimos_w,Nº de empréstimos em aberto,Crédito e endividamento,B,886,5,0.9966139954853274,0.9525403691114386,0.0,1.0,1.0
+divida_total_w,Saldo devedor total (PHP),Crédito e endividamento,A,220,2,16018.181818181818,33051.142553267055,0.0,5000.0,18000.0
+divida_total_w,Saldo devedor total (PHP),Crédito e endividamento,B,886,5,20446.501128668173,32609.957997909514,0.0,10000.0,25000.0
+n_negocios,Nº de negócios,Atividade empreendedora,A,222,0,1.40990990990991,0.8285029791239055,1.0,1.0,2.0
+n_negocios,Nº de negócios,Atividade empreendedora,B,891,0,1.3142536475869808,0.6803906500784739,1.0,1.0,2.0
+ajudantes,Nº de ajudantes/empregados,Atividade empreendedora,A,205,17,1.3219512195121952,1.8427803209645714,0.0,1.0,2.0
+ajudantes,Nº de ajudantes/empregados,Atividade empreendedora,B,817,74,1.0795593635250917,1.5202185735886495,0.0,1.0,2.0
+negocio_fechou,Negócio encerrado,Atividade empreendedora,A,222,0,0.04054054054054054,0.197668939546012,0.0,0.0,0.0
+negocio_fechou,Negócio encerrado,Atividade empreendedora,B,891,0,0.06621773288439955,0.24880196935485538,0.0,0.0,0.0
+vendas_w,Vendas brutas no mês (PHP),Atividade empreendedora,A,202,20,62077.2821782178,84473.7571563148,15000.0,30500.0,75000.0
+vendas_w,Vendas brutas no mês (PHP),Atividade empreendedora,B,805,86,58784.434782608674,80375.55903838926,15000.0,30000.0,68000.0
+lucro_w,Lucro no mês (PHP),Atividade empreendedora,A,203,19,15120.566502463053,18860.53759849433,4350.0,10000.0,18240.0
+lucro_w,Lucro no mês (PHP),Atividade empreendedora,B,793,98,18404.30643127364,27251.673174018237,4000.0,9678.0,22000.0
+estoque_w,Valor do estoque (PHP),Atividade empreendedora,A,191,31,44580.157068062836,122234.87191527478,2500.0,9000.0,30000.0
+estoque_w,Valor do estoque (PHP),Atividade empreendedora,B,773,118,39626.44631306598,104503.29611902045,2600.0,10000.0,26000.0
+renda_dom_w,Renda domiciliar no mês (PHP),Renda e consumo,A,216,6,64917.06481481482,84272.82678536292,18425.0,38700.0,76500.0
+renda_dom_w,Renda domiciliar no mês (PHP),Renda e consumo,B,862,29,63257.198375870066,82245.26232437325,18000.0,37450.0,70000.0
+gasto_alim_w,Gasto com alimentação no mês (PHP),Renda e consumo,A,219,3,8142.164383561644,5070.960592496481,5000.0,7000.0,9000.0
+gasto_alim_w,Gasto com alimentação no mês (PHP),Renda e consumo,B,882,9,8359.37074829932,4860.209630966685,5000.0,7500.0,10000.0
+alim_melhorou,Qualidade da alimentação melhorou,Renda e consumo,A,221,1,0.497737556561086,0.5011299449438809,0.0,0.0,1.0
+alim_melhorou,Qualidade da alimentação melhorou,Renda e consumo,B,886,5,0.5,0.5002824061224882,0.0,0.5,1.0
+n_ativos_comprados_w,Nº de bens comprados no ano,Investimento e poupança,A,199,23,0.6166834170854273,1.3612231039263967,0.0,0.0,1.0
+n_ativos_comprados_w,Nº de bens comprados no ano,Investimento e poupança,B,816,75,0.6099754901960786,1.3141080622987344,0.0,0.0,1.0
+comprou_equip,Comprou equipamento do negócio,Investimento e poupança,A,164,58,0.018292682926829267,0.13441812686378116,0.0,0.0,0.0
+comprou_equip,Comprou equipamento do negócio,Investimento e poupança,B,649,242,0.01386748844375963,0.11703112783668096,0.0,0.0,0.0
+poupanca,Possui poupança,Investimento e poupança,A,220,2,0.5909090909090909,0.49278732981722806,0.0,1.0,1.0
+poupanca,Possui poupança,Investimento e poupança,B,888,3,0.6024774774774775,0.4896614912797751,0.0,1.0,1.0
+seguro_saude,Seguro-saúde (PhilHealth),Gestão de risco,A,222,0,0.5135135135135135,0.50094688377067,0.0,1.0,1.0
+seguro_saude,Seguro-saúde (PhilHealth),Gestão de risco,B,883,8,0.5266138165345413,0.4995741670920015,0.0,1.0,1.0
+seguro_outro,"Outro seguro (vida, casa, negócio…)",Gestão de risco,A,221,1,0.45701357466063347,0.499279612675175,0.0,0.0,1.0
+seguro_outro,"Outro seguro (vida, casa, negócio…)",Gestão de risco,B,882,9,0.3888888888888889,0.48777461616617834,0.0,0.0,1.0
+ajuda_familia,Conseguiria empréstimo de família/amigos,Gestão de risco,A,197,25,0.8781725888324873,0.32791971183211854,1.0,1.0,1.0
+ajuda_familia,Conseguiria empréstimo de família/amigos,Gestão de risco,B,794,97,0.8803526448362721,0.3247532796368073,1.0,1.0,1.0
+satisf_vida,Satisfação com a vida (1-4),Bem-estar subjetivo,A,220,2,2.8181818181818183,0.7726112774023441,3.0,3.0,3.0
+satisf_vida,Satisfação com a vida (1-4),Bem-estar subjetivo,B,888,3,2.828828828828829,0.8114054378959417,2.0,3.0,3.0
+otimismo,Índice de otimismo LOT-R (6-30),Bem-estar subjetivo,A,221,1,22.312217194570135,3.130100937651184,20.0,22.0,25.0
+otimismo,Índice de otimismo LOT-R (6-30),Bem-estar subjetivo,B,884,7,22.192307692307693,2.945197386765033,20.0,22.0,23.0
+preocupacao,Sentiu preocupação/ansiedade no ano,Bem-estar subjetivo,A,217,5,0.423963133640553,0.49532720061754765,0.0,0.0,1.0
+preocupacao,Sentiu preocupação/ansiedade no ano,Bem-estar subjetivo,B,877,14,0.43671607753705816,0.496261988805767,0.0,0.0,1.0
+estresse_trab,Estresse no trabalho (1-5),Bem-estar subjetivo,A,218,4,3.1055045871559632,0.966187324996281,3.0,3.0,4.0
+estresse_trab,Estresse no trabalho (1-5),Bem-estar subjetivo,B,873,18,3.082474226804124,0.9977393344146515,3.0,3.0,4.0
+escada_social,Posição social percebida (1-10),Bem-estar subjetivo,A,221,1,5.701357466063349,1.3008556498079202,5.0,6.0,6.0
+escada_social,Posição social percebida (1-10),Bem-estar subjetivo,B,889,2,5.687289088863892,1.250705371567841,5.0,6.0,6.0
+gasto_excede_renda,Gastos superaram a renda no ano,Vulnerabilidade financeira,A,222,0,0.35585585585585583,0.4798538021482606,0.0,0.0,1.0
+gasto_excede_renda,Gastos superaram a renda no ano,Vulnerabilidade financeira,B,883,8,0.3873159682899207,0.48741292477171805,0.0,0.0,1.0
+divida_renda_w,Razão saldo devedor / renda mensal,Vulnerabilidade financeira,A,210,12,0.47504754428144486,0.9652484077968185,0.0,0.09368143922773146,0.49876237623762376
+divida_renda_w,Razão saldo devedor / renda mensal,Vulnerabilidade financeira,B,847,44,0.5555024904686329,0.9441689349898942,0.0,0.21470588235294116,0.6666666666666666
+dividaw_maior_3x_renda,Dívida > 3× renda mensal,Vulnerabilidade financeira,A,210,12,0.03333333333333333,0.17993442009323918,0.0,0.0,0.0
+dividaw_maior_3x_renda,Dívida > 3× renda mensal,Vulnerabilidade financeira,B,847,44,0.03659976387249114,0.18788799830053413,0.0,0.0,0.0
+emprest_p_pagar_divida,Usou empréstimo p/ pagar outra dívida,Vulnerabilidade financeira,A,222,0,0.02252252252252252,0.14871070928501257,0.0,0.0,0.0
+emprest_p_pagar_divida,Usou empréstimo p/ pagar outra dívida,Vulnerabilidade financeira,B,891,0,0.014590347923681257,0.119973430939737,0.0,0.0,0.0

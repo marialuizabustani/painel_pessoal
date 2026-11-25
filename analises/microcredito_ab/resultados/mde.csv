@@ -1,0 +1,30 @@
+var,rotulo,MDE_abs,MDE_dp
+tem_divida,Possui empréstimo em aberto,0.10732744564131014,0.21677083798456426
+divida_formal,Empréstimo formal em aberto,0.1104620702187891,0.22174489122408061
+divida_informal,Empréstimo informal em aberto,0.09961021346520697,0.22201064008892527
+n_emprestimos_w,Nº de empréstimos em aberto,0.19992166891715216,0.24893599477156936
+divida_total_w,Saldo devedor total (PHP),7771.2802748188415,0.23512894485551344
+n_negocios,Nº de negócios,0.15784512464795672,0.1905184756425003
+ajudantes,Nº de ajudantes/empregados,0.3984011490715787,0.21619568243654919
+negocio_fechou,Negócio encerrado,0.044345487540217485,0.2243422140173674
+vendas_w,Vendas brutas no mês (PHP),19927.89961350492,0.23590639607315275
+lucro_w,Lucro no mês (PHP),5159.10458309963,0.2735396356629564
+estoque_w,Valor do estoque (PHP),28091.40930023973,0.22981501808838037
+renda_dom_w,Renda domiciliar no mês (PHP),19674.388987622184,0.2334606508184601
+gasto_alim_w,Gasto com alimentação no mês (PHP),1152.469640141126,0.22726850645347943
+alim_melhorou,Qualidade da alimentação melhorou,0.10935009525465114,0.21820706656613134
+n_ativos_comprados_w,Nº de bens comprados no ano,0.31176197575665515,0.2290307700900679
+comprou_equip,Comprou equipamento do negócio,0.03216356148132141,0.2392799411192201
+poupanca,Possui poupança,0.10851375356064319,0.22020402513370282
+seguro_saude,Seguro-saúde (PhilHealth),0.11079420856860452,0.22116957337801374
+seguro_outro,"Outro seguro (vida, casa, negócio…)",0.10884099601889069,0.21799607525673448
+ajuda_familia,Conseguiria empréstimo de família/amigos,0.0761637531932777,0.23226341828535893
+satisf_vida,Satisfação com a vida (1-4),0.1793498112388956,0.23213460181671358
+otimismo,Índice de otimismo LOT-R (6-30),0.6079638650637172,0.19423139290834854
+preocupacao,Sentiu preocupação/ansiedade no ano,0.10503443722041886,0.21205061440087986
+estresse_trab,Estresse no trabalho (1-5),0.21684024153105108,0.22442877889325002
+escada_social,Posição social percebida (1-10),0.2852530627459353,0.21928110377815924
+gasto_excede_renda,Gastos superaram a renda no ano,0.10419974596162448,0.21714894306376642
+divida_renda_w,Razão saldo devedor / renda mensal,0.23263120992601455,0.24100657203568535
+dividaw_maior_3x_renda,Dívida > 3× renda mensal,0.04307897560151006,0.23941486892384028
+emprest_p_pagar_divida,Usou empréstimo p/ pagar outra dívida,0.030606831348587757,0.20581457445628892

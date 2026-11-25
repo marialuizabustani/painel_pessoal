@@ -27,3 +27,18 @@ Arquivos gerados: nenhum até o momento.
 Criar analise/04_alcada.py (fracionamento, valor_redondo, redondo_concentrado sobre saidas/pagamentos.csv). Plano apresentado; aguardando ok. Depende de saidas/pagamentos.csv, produzido pela etapa 02.
 
 Arquivos gerados: nenhum até o momento.
+
+## Prompt 5 — 2026-11-25
+Criar analise/05_benford.py (Lei de Benford na população e por fornecedor com 50 ou mais pagamentos; MAD, qui-quadrado, p-valor; flag fornecedor_fora_benford). Plano apresentado; aguardando ok. Depende de saidas/pagamentos.csv (etapa 02).
+
+Arquivos gerados: nenhum até o momento.
+
+## Prompt 6 — 2026-11-25
+Criar analise/06_isolation.py (IsolationForest como triagem estatística; cruzamento com sinais_regras.csv, sinais_alcada.csv e sinais_benford.csv). Plano apresentado; aguardando ok. Depende das etapas 02, 03 (sinais_regras.csv, sem prompt recebido), 04 e 05.
+
+Arquivos gerados: nenhum até o momento.
+
+## Prompt 7 — 2026-11-25
+Criar analise/07_fila.py (matriz de risco do comitê, fila_de_exame.csv, achados.csv e fechamento da custódia com a linha "fim"). Plano apresentado; aguardando ok. Depende das etapas 02 a 06.
+
+Arquivos gerados: nenhum até o momento.

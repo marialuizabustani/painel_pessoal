@@ -49,3 +49,11 @@ A conta é vinculada à ficha de cliente pelo **e-mail já confirmado**, nunca s
 
 ## Testes
 `npm test` (regras JS) e `tests/sql/run.sh` (migração em Postgres descartável: exemplo 1 do enunciado, exclusão, RLS, retenção de sinal).
+
+## Publicação (GitHub Pages + Supabase)
+
+- Banco: projeto Supabase `salao-agenda` (migrations em `supabase/migrations/`, já aplicadas; RLS em todas as tabelas).
+- `public/js/config.js` aponta para esse projeto (URL e chave **publicável**; a `service_role` nunca vai no site).
+- O workflow `deploy-pages.yml` publica `web/` na raiz e este app em `/salao/` (admin em `/salao/admin.html`).
+- Primeiro acesso: crie a conta da cabeleireira em `/salao/admin.html`; a primeira conta que reivindicar o painel vira administradora.
+- No Supabase (Authentication → URL Configuration), defina Site URL e Redirect URL como o endereço publicado em `/salao/`.

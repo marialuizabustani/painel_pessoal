@@ -35,6 +35,15 @@ export class SupabaseStore {
       const ch = this.sb.channel('salon-agenda').on('broadcast', { event: 'changed' }, () => cb({ remote: true })).subscribe();
       return () => this.sb.removeChannel(ch);
     },
+    account: {
+      session: async () => (await this.sb.auth.getSession()).data.session,
+      signUp: async ({ email, password, name, phone }) => { const { data, error } = await this.sb.auth.signUp({ email, password, options: { data: { name, phone } } }); fail(error); return { needsConfirm: !data.session }; },
+      signIn: async (email, password) => { const { error } = await this.sb.auth.signInWithPassword({ email, password }); fail(error); },
+      signOut: async () => { await this.sb.auth.signOut(); },
+      profile: () => this.#rpc('salon_link_account', { p_name: null, p_phone: null }),
+      bookings: () => this.#rpc('salon_my_bookings'),
+      role: () => this.#rpc('salon_my_role'),
+    },
     uploadReference: async (dataUrl) => {
       const blob = await (await fetch(dataUrl)).blob(); const path = `incoming/${uuid()}.jpg`;
       const { error } = await this.sb.storage.from('salon-refs').upload(path, blob, { contentType: blob.type || 'image/jpeg' }); fail(error); return path;

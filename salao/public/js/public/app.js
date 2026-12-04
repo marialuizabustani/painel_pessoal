@@ -9,7 +9,7 @@ import { errMsg } from '../core/booking.js';
 import { PERIOD_LABEL } from '../core/waitlist.js';
 
 const root = $('#app');
-const S = { store: null, cfg: null, busy: null, view: 'home', step: 'services', sel: [], notes: '', photos: [], photoConsent: false, date: null, start: null, month: null, you: { name: '', phone: '', email: '', marketing: false, coupon: '' }, accepted: false, result: null, manage: null, resched: null, wl: null, loading: false, error: '' };
+const S = { store: null, cfg: null, busy: null, view: 'home', step: 'services', sel: [], notes: '', photos: [], photoConsent: false, date: null, start: null, month: null, you: { name: '', phone: '', email: '', marketing: false, coupon: '' }, accepted: false, result: null, manage: null, resched: null, wl: null, loading: false, error: '', acct: null, role: 'anon', authTab: 'in', authMsg: '' };
 const params = new URLSearchParams(location.search);
 const source = ['instagram', 'whatsapp'].includes(params.get('origem')) ? params.get('origem') : 'online';
 const STEPS = ['services', 'details', 'when', 'you', 'review'];
@@ -31,6 +31,7 @@ async function boot() {
   S.cfg = await S.store.pub.getConfig();
   document.title = `${st().salon_name} — Agendar horário`; accent();
   if (S.store.mode === 'demo') $('#demo').classList.remove('hidden');
+  await loadAccount();
   const token = params.get('r');
   if (token) { S.view = 'manage'; await loadManage(token); }
   S.month = monthOf(now().date);
@@ -46,6 +47,13 @@ async function refreshBusy() {
   if (S.view === 'book' && S.step === 'when' || S.view === 'resched') render(true);
 }
 const onRemote = async () => { S.cfg = await S.store.pub.getConfig(); accent(); if (S.busy) refreshBusy(); };
+async function loadAccount() {
+  try {
+    const a = S.store.pub.account; S.acct = null; S.role = 'anon';
+    if (await a.session()) { S.role = await a.role().catch(() => 'client'); if (S.role !== 'admin') { S.acct = await a.profile().catch(() => null); } }
+    if (S.acct) S.you = { ...S.you, name: S.you.name || S.acct.name, phone: S.you.phone || S.acct.phone, email: S.you.email || S.acct.email || '' };
+  } catch (e) { console.warn(e); }
+}
 async function loadManage(token) {
   try { S.manage = { token, ...(await S.store.pub.getBooking(token)) }; S.error = ''; } catch (e) { S.manage = null; S.error = errMsg(e); }
 }
@@ -53,7 +61,7 @@ async function loadManage(token) {
 // ------------------------------------------------------------------ render
 function render(keepScroll = false) {
   const y = scrollY;
-  const v = { home: home, book: book, done: done, manage: manage, resched: resched, waitlist: waitlist, wldone: wldone }[S.view];
+  const v = { home: home, book: book, done: done, login: login, account: account, manage: manage, resched: resched, waitlist: waitlist, wldone: wldone }[S.view];
   root.innerHTML = v().s; if (keepScroll) scrollTo(0, y); else scrollTo(0, 0);
   const h = $('h1,h2', root); if (!keepScroll) h?.setAttribute('tabindex', '-1');
 }
@@ -69,6 +77,7 @@ function home() {
     <div class="row gap wrap" style="justify-content:center;margin-top:16px">
       <button class="btn" data-act="start">Agendar horário</button>${contactBtns()}
     </div>
+    <p style="margin-top:14px"><button class="btn ghost small" data-act="${S.acct || S.role === 'admin' ? 'account' : 'login'}">${S.acct ? '👤 Minha conta' : S.role === 'admin' ? '🔑 Painel da profissional' : 'Entrar / criar conta'}</button></p>
     ${s.hero_url ? html`<img class="hero-img" src="${s.hero_url}" alt="Fotografia do salão">` : ''}
   </header>
   <main class="container">
@@ -256,9 +265,39 @@ function waitlist() {
 }
 const wldone = () => html`<main class="container center"><div style="font-size:3rem">🔔</div><h1>Você está na lista!</h1><p class="muted">Se um horário compatível abrir, avisaremos pelo WhatsApp. Quem concluir o agendamento primeiro fica com a vaga.</p><button class="btn" data-act="home">Voltar ao início</button></main>`;
 
+// ------------------------------------------------------------ conta (opcional)
+function login() {
+  const up = S.authTab === 'up';
+  return html`<main class="container"><button class="btn ghost small" data-act="home">← Início</button><h1 class="mt">Minha conta</h1>
+  <p class="muted">A conta é <b>opcional</b>: serve para ver seu histórico e agendar mais rápido. Você continua podendo agendar sem cadastro.</p>
+  <div class="seg mb" role="tablist"><button data-act="auth-tab" data-t="in" aria-pressed="${!up}">Entrar</button><button data-act="auth-tab" data-t="up" aria-pressed="${up}">Criar conta</button></div>
+  <form id="authForm" class="col card" novalidate>
+    ${up ? html`<label class="f">Nome completo<input name="name" autocomplete="name" required></label><label class="f">WhatsApp (com DDD)<input name="phone" type="tel" autocomplete="tel" required></label>` : ''}
+    <label class="f">E-mail<input name="email" type="email" autocomplete="username" required></label>
+    <label class="f">Senha${up ? ' (8+ caracteres)' : ''}<input name="password" type="password" autocomplete="${up ? 'new-password' : 'current-password'}" required minlength="8"></label>
+    ${S.authMsg ? html`<div class="notice ${S.authMsg.startsWith('ok:') ? 'ok' : 'err'}" role="alert">${S.authMsg.replace(/^ok:/, '')}</div>` : ''}
+    <button class="btn block">${up ? 'Criar conta' : 'Entrar'}</button>
+    ${S.store.mode === 'demo' ? html`<p class="small muted">Demonstração: sem confirmação de e-mail. Em produção a conta só vincula seu histórico depois do e-mail confirmado.</p>` : ''}</form>
+  <p class="small muted mt">A profissional acessa o painel por <a href="admin.html">outro login</a>, com permissões diferentes.</p></main>`;
+}
+function account() {
+  if (S.role === 'admin') return html`<main class="container center"><h1>Você é a profissional</h1><p class="muted">Esta conta tem acesso ao painel administrativo.</p><a class="btn" href="admin.html">Abrir painel</a> <button class="btn ghost" data-act="logout">Sair</button><p class="mt"><button class="btn ghost small" data-act="home">← Início</button></p></main>`;
+  const t = now().date; const list = S.myBookings || []; const up = list.filter((b) => b.date >= t && ['pending', 'confirmed', 'in_progress'].includes(b.status)).sort((a, b) => a.date.localeCompare(b.date)); const past = list.filter((b) => !up.includes(b));
+  const row = (b) => html`<a class="list-item" style="text-decoration:none;display:flex;padding:12px 0;border-bottom:1px solid var(--line);color:inherit" href="?r=${b.manage_token}"><span><b>${fmtDatePt(b.date)} às ${fmtMin(b.start_min)}</b><br><span class="muted small">${b.items.map((i) => i.name).join(' + ')} · ${{ pending: 'Pendente', confirmed: 'Confirmado', in_progress: 'Em andamento', completed: 'Concluído', canceled: 'Cancelado', no_show: 'Não compareceu' }[b.status]}</span></span><span>›</span></a>`;
+  return html`<main class="container"><div class="row between"><button class="btn ghost small" data-act="home">← Início</button><button class="btn ghost small" data-act="logout">Sair</button></div>
+  <h1 class="mt">Olá${S.acct ? ', ' + S.acct.name.split(' ')[0] : ''}</h1><p class="muted small">${S.acct?.email || ''} · ${S.acct ? '+' + S.acct.phone : ''}</p>
+  <button class="btn block mb" data-act="start">Novo agendamento</button>
+  <section class="card"><h2>Próximos</h2>${up.length ? up.map(row) : html`<p class="muted">Nenhum agendamento futuro.</p>`}</section>
+  <section class="card"><h2>Histórico</h2>${past.length ? past.map(row) : html`<p class="muted">Ainda não há histórico.</p>`}</section></main>`;
+}
+
 // ---------------------------------------------------------------- ações
 const go = (step) => { S.step = step; render(); };
 const A = {
+  login: () => { S.authMsg = ''; S.view = 'login'; render(); },
+  'auth-tab': (el) => { S.authTab = el.dataset.t; S.authMsg = ''; render(); },
+  account: async () => { if (S.role === 'admin') { S.view = 'account'; return render(); } try { S.myBookings = await S.store.pub.account.bookings(); } catch (e) { toast(errMsg(e), 'err'); } S.view = 'account'; render(); },
+  logout: async () => { await S.store.pub.account.signOut(); S.acct = null; S.role = 'anon'; S.myBookings = null; toast('Você saiu.'); A.home(); },
   start: () => { S.view = 'book'; S.step = 'services'; render(); },
   home: () => { history.replaceState(null, '', location.pathname); Object.assign(S, { view: 'home', sel: [], date: null, start: null, step: 'services', result: null, accepted: false, notes: '', photos: [], manage: null }); render(); },
   back: () => { const i = stepIndex(); if (i <= 0) { S.view = 'home'; render(); } else go(STEPS[i - 1]); },
@@ -315,6 +354,15 @@ root.addEventListener('submit', async (e) => {
     const msg = f.name.trim().length < 3 ? 'Informe seu nome completo.' : !validPhone(f.phone) ? 'Informe um WhatsApp válido com DDD.' : f.email && !/^\S+@\S+\.\S+$/.test(f.email) ? 'E-mail inválido.' : '';
     if (msg) { err.textContent = msg; err.classList.remove('hidden'); return; }
     S.you = { name: f.name.trim(), phone: f.phone, email: f.email.trim(), marketing: f.marketing, coupon: f.coupon || '' }; go('review');
+  }
+  if (e.target.id === 'authForm') {
+    const f = formData(e.target); const acc = S.store.pub.account;
+    try {
+      if (S.authTab === 'up') { const r = await acc.signUp({ email: f.email, password: f.password, name: f.name, phone: f.phone }); if (r.needsConfirm) { S.authMsg = 'ok:Conta criada! Confirme o e-mail que enviamos e depois entre.'; S.authTab = 'in'; return render(); } }
+      else await acc.signIn(f.email, f.password);
+      await loadAccount(); if (!S.acct && S.role !== 'admin') { S.authMsg = 'Não foi possível carregar seu cadastro. Confirme o e-mail e tente de novo.'; return render(); }
+      await A.account();
+    } catch (er) { S.authMsg = errMsg(er); render(); }
   }
   if (e.target.id === 'wlForm') {
     const f = formData(e.target); const err = $('#wlErr'); const periods = Object.keys(PERIOD_LABEL).filter((k) => f['p_' + k]);

@@ -148,6 +148,8 @@ export const ERRORS_PT = {
   invalid_name: 'Informe seu nome completo.', invalid_phone: 'Informe um WhatsApp válido com DDD.', service_unavailable: 'Um dos serviços não está mais disponível.',
   variant_required: 'Escolha as características do cabelo para cada serviço.', not_combinable: 'Esses serviços não podem ser combinados.', invalid_coupon: 'Cupom inválido ou expirado.',
   too_late: 'O prazo para essa alteração online terminou. Fale com o salão pelo WhatsApp.', not_allowed: 'Essa ação não está disponível para este agendamento.', not_found: 'Agendamento não encontrado.',
+  invalid_email: 'E-mail inválido.', weak_password: 'Use uma senha com 8 ou mais caracteres.', email_in_use: 'Já existe uma conta com esse e-mail. Entre nela.', phone_in_use: 'Esse WhatsApp já está cadastrado com outro e-mail. Fale com o salão para atualizar seu cadastro.', bad_credentials: 'E-mail ou senha incorretos.', email_not_confirmed: 'Confirme seu e-mail (veja a caixa de entrada) e entre novamente.',
+  'Invalid login credentials': 'E-mail ou senha incorretos.', 'User already registered': 'Já existe uma conta com esse e-mail. Entre nela.', 'Email not confirmed': 'Confirme seu e-mail (veja a caixa de entrada) e entre novamente.',
   too_many_photos: 'Envie no máximo 3 fotos.', too_many_requests: 'Você já tem pedidos demais na lista de espera.', invalid_dates: 'Período inválido.', invalid_rating: 'Escolha de 1 a 5.',
 };
 export const errMsg = (e) => ERRORS_PT[e?.code || e?.message] || ERRORS_PT[String(e?.message || '').replace(/^.*?(\w+)$/, '$1')] || 'Não foi possível concluir. Tente novamente.';

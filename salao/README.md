@@ -16,6 +16,15 @@ Sem configuração, os dados ficam no `localStorage` do navegador (as duas abas 
 4. Preencha `public/js/config.js` com a URL e a chave **publicável** (nunca a `service_role`).
 5. Publique a pasta `public/` (GitHub Pages, Netlify…). Lembretes: agende `select salon_enqueue_reminders();` no pg_cron a cada 15 min (o painel também a chama ao abrir).
 
+## Perfis de acesso
+| Perfil | Como entra | O que acessa |
+|---|---|---|
+| **Visitante** | Sem login | Catálogo, agenda pública (só intervalos) e agendar sem cadastro; gerencia pelo link individual |
+| **Cliente (conta opcional)** | `index.html` → "Entrar / criar conta" (Supabase Auth, e-mail confirmado) | Só os **próprios** agendamentos (RPC `salon_my_bookings`, sem anotações privadas); dados pré-preenchidos. Nenhum acesso a tabelas |
+| **Profissional (administradora)** | `admin.html` (login seguro; tabela `salon_admins`) | Tudo: agenda, clientes, finanças, configurações |
+
+A conta é vinculada à ficha de cliente pelo **e-mail já confirmado**, nunca só pelo telefone. Conta de cliente que abre `admin.html` recebe "sem acesso". Crie a conta da profissional **antes** de divulgar o site (a primeira a reivindicar vira administradora). No modo demonstração o painel pede um PIN local e a conta da cliente não verifica e-mail.
+
 ## Arquitetura e garantias
 | Tema | Como é resolvido |
 |---|---|

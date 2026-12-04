@@ -17,19 +17,35 @@ async function boot() {
   if (X.store.mode === 'demo') $('#demo').classList.remove('hidden');
   const sess = await X.store.auth.session();
   if (!sess) return loginScreen();
-  if (X.store.mode === 'supabase' && !(await X.store.auth.claim())) return loginScreen('Esta conta não tem permissão de administradora.', true);
+  if (X.store.mode === 'supabase' && !(await X.store.auth.isAdmin())) return deniedScreen();
   await start();
 }
-function loginScreen(msg = '', signOut = false) {
-  if (signOut) X.store.auth.signOut();
+// Conta de cliente (ou sem permissão): nunca entra no painel; a sessão NÃO é encerrada (continua valendo no site).
+function deniedScreen() {
   $('#shell').classList.add('hidden'); const g = $('#gate'); g.classList.remove('hidden');
+  g.innerHTML = html`<div class="login card col"><h1>Sem acesso ao painel</h1><p>Esta conta é de <b>cliente</b>. O painel é exclusivo da profissional.</p>
+    <a class="btn block" href="index.html">Ir para minha conta de cliente</a><button class="btn ghost block" id="out">Sair</button>
+    <details><summary class="small">Sou a profissional e este é o primeiro acesso</summary><p class="small muted">Só funciona se ainda não existir administradora neste salão.</p><button class="btn small" id="claim">Tornar esta conta a administradora</button></details></div>`.s;
+  $('#out').onclick = async () => { await X.store.auth.signOut(); location.reload(); };
+  $('#claim').onclick = async () => { try { if (await X.store.auth.claim()) return location.reload(); toast('Já existe uma administradora. Peça acesso a ela.', 'err'); } catch (e) { toast(e.message, 'err'); } };
+}
+function loginScreen(msg = '') {
+  $('#shell').classList.add('hidden'); const g = $('#gate'); g.classList.remove('hidden');
+  if (X.store.auth.demoPin) {
+    const first = !X.store.auth.hasPin();
+    g.innerHTML = html`<form class="login card col" id="loginForm"><h1>Painel do salão</h1><p class="muted">${first ? 'Crie um PIN para proteger o painel (modo demonstração).' : 'Digite seu PIN.'}</p>${msg ? html`<div class="notice err" role="alert">${msg}</div>` : ''}
+      <label class="f">${first ? 'Novo PIN (4+ dígitos)' : 'PIN'}<input name="pin" type="password" inputmode="numeric" autocomplete="${first ? 'new-password' : 'current-password'}" required minlength="4"></label><button class="btn block">${first ? 'Criar PIN e entrar' : 'Entrar'}</button>
+      <p class="small muted">Demonstração: o PIN fica só neste navegador. Em produção o painel usa login seguro do Supabase.</p><a class="small" href="index.html">← Voltar ao site</a></form>`.s;
+    $('#loginForm').onsubmit = async (e) => { e.preventDefault(); try { await X.store.auth.signIn('', formData(e.target).pin); await boot(); } catch (er) { loginScreen(er.message); } };
+    return;
+  }
   g.innerHTML = html`<form class="login card col" id="loginForm"><h1>Painel do salão</h1><p class="muted">Acesso restrito à profissional.</p>
     ${msg ? html`<div class="notice err" role="alert">${msg}</div>` : ''}
     <label class="f">E-mail<input name="email" type="email" autocomplete="username" required></label>
     <label class="f">Senha<input name="password" type="password" autocomplete="current-password" required minlength="8"></label>
-    <button class="btn block" data-mode="in">Entrar</button>
-    <button class="btn ghost block" type="button" id="signup">Primeiro acesso: criar conta</button>
-    <p class="small muted">A primeira conta criada vira a administradora. Depois disso, desative novos cadastros no Supabase (Auth → Sign In / Providers).</p></form>`.s;
+    <button class="btn block">Entrar</button>
+    <button class="btn ghost block" type="button" id="signup">Primeiro acesso: criar conta da profissional</button>
+    <p class="small muted">Crie a conta da profissional <b>antes</b> de divulgar o site para clientes: a primeira conta vira administradora (depois do e-mail confirmado, use "Tornar administradora" na tela de acesso negado). Clientes usam <a href="index.html">outro login</a>, sem acesso ao painel.</p></form>`.s;
   $('#loginForm').onsubmit = async (e) => { e.preventDefault(); const f = formData(e.target); try { await X.store.auth.signIn(f.email, f.password); await boot(); } catch (er) { loginScreen(er.message.includes('Invalid') ? 'E-mail ou senha incorretos.' : er.message); } };
   $('#signup').onclick = async () => { const f = formData($('#loginForm')); if (!f.email || f.password.length < 8) return toast('Informe e-mail e uma senha com 8+ caracteres.', 'err'); try { const r = await X.store.auth.signUp(f.email, f.password); if (r.needsConfirm) return loginScreen('Conta criada. Confirme o e-mail recebido e depois entre.'); await boot(); } catch (er) { loginScreen(er.message); } };
 }

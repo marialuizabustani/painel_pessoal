@@ -1,0 +1,11 @@
+{
+  "name": "salao-agenda",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Plataforma de agendamento para salão de beleza (cliente + painel da cabeleireira)",
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "serve": "node scripts/serve.mjs"
+  }
+}

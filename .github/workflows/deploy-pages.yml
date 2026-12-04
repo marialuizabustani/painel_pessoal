@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - "web/**"
+      - "salao/public/**"
       - ".github/workflows/deploy-pages.yml"
   workflow_dispatch:
 
@@ -27,8 +28,13 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       - uses: actions/configure-pages@v5
+      - name: Montar site (web/ na raiz, salão em /salao/)
+        run: |
+          mkdir -p _site/salao
+          cp -r web/. _site/
+          cp -r salao/public/. _site/salao/
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: web
+          path: _site
       - id: deployment
         uses: actions/deploy-pages@v4

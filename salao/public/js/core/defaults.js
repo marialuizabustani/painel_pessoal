@@ -28,7 +28,7 @@ export const DEFAULT_SETTINGS = {
   phone: '',
   whatsapp: '',
   instagram: '',
-  accent_color: '#9b4d68',
+  accent_color: '#963542',
   logo_url: '',
   hero_url: '',
   gallery: [],

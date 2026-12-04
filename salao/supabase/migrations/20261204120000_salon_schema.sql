@@ -31,7 +31,7 @@ create table if not exists salon_settings (
   id int primary key default 1 check (id = 1),
   salon_name text not null default 'Meu Salão', tagline text default '', about text default '',
   professional_name text default '', professional_bio text default '', address text default '',
-  phone text default '', whatsapp text default '', instagram text default '', accent_color text default '#9b4d68',
+  phone text default '', whatsapp text default '', instagram text default '', accent_color text default '#963542',
   logo_url text default '', hero_url text default '', gallery jsonb not null default '[]',
   slot_step_min int not null default 30 check (slot_step_min between 5 and 120),
   buffer_min int not null default 0 check (buffer_min >= 0),

@@ -23,18 +23,18 @@ export const hoursUntil = (appt, now) => (absMin(appt.date, appt.start_min) - ab
 
 /** Regras da política definida pela administradora (valem para o link do cliente; a admin sempre pode agir). */
 export function clientCanCancel(appt, settings, now) {
-  if (!['pending', 'confirmed'].includes(appt.status)) return { ok: false, reason: 'Este agendamento não pode mais ser cancelado.' };
+  if (!['pending', 'confirmed'].includes(appt.status)) return { ok: false, code: 'not_allowed', reason: 'Este agendamento não pode mais ser cancelado.' };
   const h = hoursUntil(appt, now);
-  if (h < 0) return { ok: false, reason: 'O horário já passou.' };
-  if (h < settings.cancel_limit_hours) return { ok: false, late: true, reason: `Cancelamentos online são aceitos até ${settings.cancel_limit_hours}h antes. Fale com o salão pelo WhatsApp.` };
+  if (h < 0) return { ok: false, code: 'not_allowed', reason: 'O horário já passou.' };
+  if (h < settings.cancel_limit_hours) return { ok: false, code: 'too_late', reason: `Cancelamentos online são aceitos até ${settings.cancel_limit_hours}h antes. Fale com o salão pelo WhatsApp.` };
   return { ok: true };
 }
 export function clientCanReschedule(appt, settings, now) {
-  if (!['pending', 'confirmed'].includes(appt.status)) return { ok: false, reason: 'Este agendamento não pode ser remarcado.' };
+  if (!['pending', 'confirmed'].includes(appt.status)) return { ok: false, code: 'not_allowed', reason: 'Este agendamento não pode ser remarcado.' };
   const h = hoursUntil(appt, now);
-  if (h < 0) return { ok: false, reason: 'O horário já passou.' };
-  if (h < settings.reschedule_limit_hours) return { ok: false, reason: `Reagendamentos online são aceitos até ${settings.reschedule_limit_hours}h antes. Fale com o salão pelo WhatsApp.` };
-  if ((appt.reschedule_count || 0) >= settings.reschedule_max) return { ok: false, reason: 'Limite de reagendamentos online atingido. Fale com o salão pelo WhatsApp.' };
+  if (h < 0) return { ok: false, code: 'not_allowed', reason: 'O horário já passou.' };
+  if (h < settings.reschedule_limit_hours) return { ok: false, code: 'too_late', reason: `Reagendamentos online são aceitos até ${settings.reschedule_limit_hours}h antes. Fale com o salão pelo WhatsApp.` };
+  if ((appt.reschedule_count || 0) >= settings.reschedule_max) return { ok: false, code: 'too_late', reason: 'Limite de reagendamentos online atingido. Fale com o salão pelo WhatsApp.' };
   return { ok: true };
 }
 export function clientCanConfirmPresence(appt, now) {
@@ -54,3 +54,11 @@ export const normPhone = (p) => {
   return d;
 };
 export const validPhone = (p) => /^55\d{10,11}$/.test(normPhone(p));
+
+export const uuid = () => {
+  const b = new Uint8Array(16); crypto.getRandomValues(b);
+  b[6] = (b[6] & 0x0f) | 0x40; b[8] = (b[8] & 0x3f) | 0x80;
+  const h = [...b].map((x) => x.toString(16).padStart(2, '0')).join('');
+  return `${h.slice(0, 8)}-${h.slice(8, 12)}-${h.slice(12, 16)}-${h.slice(16, 20)}-${h.slice(20)}`;
+};
+export class SalonError extends Error { constructor(code) { super(code); this.code = code; } }
